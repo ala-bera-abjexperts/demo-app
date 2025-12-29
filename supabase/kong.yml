@@ -1,0 +1,108 @@
+_format_version: "1.1"
+
+###
+### Kong Configuration for Supabase Local Development
+### Routes API requests to appropriate backend services
+###
+
+services:
+  # Auth Service (GoTrue)
+  - name: auth
+    url: http://auth:9999/verify
+    protocol: http
+    routes:
+      - name: auth-v1
+        paths:
+          - /auth/v1/
+        strip_path: false
+
+  # REST API (PostgREST)
+  - name: rest
+    url: http://rest:3000/
+    protocol: http
+    routes:
+      - name: rest-v1
+        paths:
+          - /rest/v1/
+        strip_path: true
+    plugins:
+      - name: cors
+        config:
+          origins:
+            - "*"
+          credentials: true
+          headers:
+            - Accept
+            - Accept-Language
+            - Content-Language
+            - Content-Type
+            - Authorization
+            - apikey
+            - X-Client-Info
+
+  # Realtime Service
+  - name: realtime
+    url: http://realtime:4000/socket
+    protocol: http
+    routes:
+      - name: realtime-v1
+        paths:
+          - /realtime/v1/
+        strip_path: true
+
+  # Storage API
+  - name: storage
+    url: http://storage:5000/
+    protocol: http
+    routes:
+      - name: storage-v1
+        paths:
+          - /storage/v1/
+        strip_path: true
+    plugins:
+      - name: cors
+        config:
+          origins:
+            - "*"
+          credentials: true
+
+  # Edge Functions Runtime
+  - name: functions
+    url: http://functions:9000/
+    protocol: http
+    routes:
+      - name: functions-v1
+        paths:
+          - /functions/v1/
+        strip_path: true
+
+  # Postgres Meta - Database Metadata API
+  - name: meta
+    url: http://meta:8080/
+    protocol: http
+    routes:
+      - name: meta-v1
+        paths:
+          - /pg/
+        strip_path: true
+
+# Global Plugins
+plugins:
+  - name: cors
+    config:
+      origins:
+        - "*"
+      credentials: true
+      headers:
+        - Accept
+        - Accept-Language
+        - Content-Language
+        - Content-Type
+        - Authorization
+        - apikey
+        - X-Client-Info
+        - Range
+      exposed_headers:
+        - Content-Length
+        - Content-Range
+      max_age: 3600
