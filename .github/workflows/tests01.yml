@@ -13,10 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
-      - run: npx playwright install --with-deps
+      - run: pnpm ci
+      - run: pnpx playwright install --with-deps
       - name: Run tests
-        run: npx playwright test --reporter=junit
+        run: pnpx playwright test --reporter=junit
         env:
           PLAYWRIGHT_JUNIT_OUTPUT_NAME: results.xml
       - name: Send results to Test Management
