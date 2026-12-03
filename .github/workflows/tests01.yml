@@ -1,37 +1,36 @@
-# .github/workflows/tests.yml — add XISUITE_TM_KEY under Settings → Secrets and variables → Actions
-# Starts by itself on the Git event chosen in Test Management → Settings: Push.
+# XISUITE starts this file after a push to main (Test Management → Settings).
 name: Tests
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit to test; empty tests the branch
+        required: false
+        default: ""
 jobs:
-  test:
+  tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9
+          ref: ${{ inputs.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: pnpm
-      - run: pnpm ci
-      - run: |
+      - name: Install
+        run: |
           corepack enable
-          pnpm install --frozen-lockfile
-      - run: npx playwright install --with-deps
+          if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install --no-frozen-lockfile; fi
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      - run: pnpm exec playwright install --with-deps
       - name: Run tests
-        run: pnpx playwright test --reporter=junit
+        run: pnpm exec playwright test --reporter=junit
         env:
           PLAYWRIGHT_JUNIT_OUTPUT_NAME: results.xml
-      - name: Send results to Test Management
+      - name: Save results for Test Management
         if: always()
-        run: |
-          curl --fail-with-body -H "Authorization: Bearer $XISUITE_TM_KEY" -F file=@results.xml "https://sworn-hangout-flight.ngrok-free.dev/api/v1/spaces/d49121c4-2e8b-43a2-9e24-974d9a0d4524/test-management/import/results"
-        env:
-          XISUITE_TM_KEY: ${{ secrets.XISUITE_TM_KEY || vars.XISUITE_TM_KEY }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: results.xml
