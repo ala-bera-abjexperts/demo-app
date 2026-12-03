@@ -1,6 +1,7 @@
 # HRMS System - Complete Documentation
 
 ## Table of Contents
+
 1. [Overview](#overview)
 2. [Getting Started](#getting-started)
 3. [User Roles](#user-roles)
@@ -17,9 +18,11 @@
 ## Overview
 
 ### What is HRMS?
+
 The Human Resource Management System (HRMS) is a comprehensive web application designed to streamline employee management, attendance tracking, leave management, and holiday management for organizations.
 
 ### Key Capabilities
+
 - **Real-time Attendance Tracking**: Track employee check-ins and check-outs in real-time
 - **Leave Management**: Manage paid leaves, sick leaves, and casual leaves
 - **Holiday Calendar**: Maintain company holidays and optional holidays
@@ -28,6 +31,7 @@ The Human Resource Management System (HRMS) is a comprehensive web application d
 - **Configurable Settings**: Customize working hours, leave policies, and more
 
 ### Technology Stack
+
 - **Frontend**: Next.js 16 with React 19 and TypeScript
 - **Styling**: Tailwind CSS v4
 - **Database**: PostgreSQL with Prisma ORM
@@ -40,6 +44,7 @@ The Human Resource Management System (HRMS) is a comprehensive web application d
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js 20+ installed
 - PostgreSQL database
 - pnpm package manager (or npm/yarn)
@@ -87,7 +92,9 @@ pnpm dev
 ## User Roles
 
 ### Admin
+
 **Permissions**:
+
 - Full access to all features
 - Manage employees (create, update, delete)
 - Configure company settings
@@ -97,12 +104,15 @@ pnpm dev
 - Manage user roles
 
 **Use Cases**:
+
 - System configuration
 - User management
 - Strategic decision making based on analytics
 
 ### HR (Human Resources)
+
 **Permissions**:
+
 - Manage employee information
 - Approve/reject leave requests
 - View attendance records
@@ -112,13 +122,16 @@ pnpm dev
 - Cannot change user roles
 
 **Use Cases**:
+
 - Daily HR operations
 - Leave management
 - Attendance monitoring
 - Employee support
 
 ### Employee
+
 **Permissions**:
+
 - Check-in and check-out
 - View own attendance records
 - Apply for leaves
@@ -127,6 +140,7 @@ pnpm dev
 - Update own profile (limited fields)
 
 **Use Cases**:
+
 - Daily attendance marking
 - Leave applications
 - Personal records access
@@ -138,12 +152,14 @@ pnpm dev
 ### 1. Authentication System
 
 #### Login
+
 - Email and password authentication
 - Secure session management
 - Remember me functionality
 - Password reset via email
 
 #### Security Features
+
 - Password hashing with bcrypt
 - JWT-based sessions
 - CSRF protection
@@ -155,7 +171,9 @@ pnpm dev
 ### 2. Dashboard
 
 #### Admin Dashboard
+
 **Widgets**:
+
 - Total Employees count
 - Present Today count
 - On Leave Today count
@@ -166,13 +184,16 @@ pnpm dev
 - Recent activities feed
 
 **Quick Actions**:
+
 - Add new employee
 - Mark holiday
 - View reports
 - System settings
 
 #### HR Dashboard
+
 **Widgets**:
+
 - Today's attendance summary
 - Pending leave approvals
 - Recent check-ins/check-outs
@@ -180,12 +201,15 @@ pnpm dev
 - Monthly attendance trends
 
 **Quick Actions**:
+
 - Approve/reject leaves
 - Add employee
 - Mark attendance (manual correction)
 
 #### Employee Dashboard
+
 **Widgets**:
+
 - Personal attendance summary (This month)
 - Leave balance card
 - Upcoming holidays
@@ -193,6 +217,7 @@ pnpm dev
 - Monthly calendar view
 
 **Quick Actions**:
+
 - Check-in/Check-out button
 - Apply for leave
 - View attendance history
@@ -202,30 +227,35 @@ pnpm dev
 ### 3. Attendance Management
 
 #### Check-in Process
+
 1. Employee clicks "Check-in" button
 2. System records timestamp and location (if enabled)
 3. Status changes to "Present"
 4. Real-time update to all connected dashboards
 
 **Business Rules**:
+
 - Check-in allowed only once per day
 - Late threshold: 15 minutes after official start time
 - Early check-in: Up to 30 minutes before start time
 - Location verification (optional): Within X meters of office
 
 #### Check-out Process
+
 1. Employee clicks "Check-out" button
 2. System records timestamp
 3. Calculates total work hours
 4. Updates attendance status
 
 **Business Rules**:
+
 - Check-out requires prior check-in
 - Auto check-out at midnight if not checked out
 - Minimum work hours for full-day: 8 hours (configurable)
 - Half-day threshold: 4 hours
 
 #### Attendance Status Types
+
 - **PRESENT**: Checked in on time
 - **LATE**: Checked in after threshold
 - **HALF_DAY**: Less than full work hours
@@ -233,6 +263,7 @@ pnpm dev
 - **ON_LEAVE**: Approved leave
 
 #### Manual Attendance (HR/Admin)
+
 - Correct attendance errors
 - Mark attendance for employees who forgot to check-in
 - Adjust work hours
@@ -265,6 +296,7 @@ pnpm dev
 #### Leave Request Process
 
 **For Employees**:
+
 1. Navigate to "Apply Leave" section
 2. Select leave type
 3. Choose start and end dates
@@ -273,6 +305,7 @@ pnpm dev
 6. Track status in "My Leaves" section
 
 **Validation Rules**:
+
 - Cannot apply for past dates (except emergency)
 - Cannot exceed available balance
 - Cannot overlap with existing approved leaves
@@ -280,6 +313,7 @@ pnpm dev
 - Minimum notice period enforcement
 
 **For HR/Admin**:
+
 1. View pending leave requests
 2. Review employee's leave history
 3. Check team availability
@@ -287,17 +321,20 @@ pnpm dev
 5. Notification sent to employee
 
 #### Leave Balance Calculation
+
 ```
 Available Balance = Allocated - Used - Pending Approval
 ```
 
 Example:
+
 - Allocated Paid Leaves: 12
 - Used: 5
 - Pending Approval: 2
 - Available: 5
 
 #### Leave Calendar View
+
 - Monthly calendar showing:
   - Own leaves (Employee)
   - Team leaves (HR/Admin)
@@ -309,6 +346,7 @@ Example:
 ### 5. Holiday Management
 
 #### Adding Holidays (Admin/HR)
+
 1. Navigate to "Holidays" section
 2. Click "Add Holiday"
 3. Fill in:
@@ -319,15 +357,18 @@ Example:
 4. Save
 
 #### Holiday Types
+
 - **Mandatory**: All employees off
 - **Optional**: Employee's choice (limited per year)
 
 #### Import Holidays
+
 - Bulk upload via CSV
 - Format: `Name,Date,Description,Type`
 - Validation for duplicate dates
 
 #### Holiday List View
+
 - Annual calendar view
 - List view with filters
 - Export to PDF/CSV
@@ -338,7 +379,9 @@ Example:
 ### 6. Employee Management
 
 #### Employee Profile Fields
+
 **Basic Information**:
+
 - Full Name
 - Employee ID (auto-generated)
 - Email
@@ -347,6 +390,7 @@ Example:
 - Gender
 
 **Employment Details**:
+
 - Department
 - Designation
 - Joining Date
@@ -354,10 +398,12 @@ Example:
 - Reporting Manager
 
 **Leave Configuration**:
+
 - Custom leave allocation (override defaults)
 - Leave carry-forward rules
 
 #### Adding Employee (Admin/HR)
+
 1. Navigate to "Employees" section
 2. Click "Add Employee"
 3. Fill in employee details
@@ -366,6 +412,7 @@ Example:
 6. Employee sets password on first login
 
 #### Employee Status
+
 - **Active**: Currently employed
 - **Inactive**: Left the organization
 - **On Notice**: Serving notice period
@@ -377,18 +424,21 @@ Example:
 #### Attendance Reports
 
 **Daily Attendance Report**
+
 - Date selection
 - Status breakdown (Present/Absent/Late/On Leave)
 - Export to Excel/PDF
 - Email scheduled reports
 
 **Monthly Attendance Summary**
+
 - Department-wise attendance percentage
 - Individual employee attendance
 - Late arrivals tracking
 - Average work hours
 
 **Custom Reports**
+
 - Date range selection
 - Multiple filters (department, employee, status)
 - Graphical visualization
@@ -397,12 +447,14 @@ Example:
 #### Leave Reports
 
 **Leave Utilization Report**
+
 - Leave type-wise usage
 - Department-wise trends
 - Peak leave periods
 - Leave balance summary
 
 **Leave Pattern Analysis**
+
 - Frequent leave takers
 - Leave clustering (multiple employees on same dates)
 - Leave approval/rejection statistics
@@ -410,6 +462,7 @@ Example:
 #### Dashboard Analytics
 
 **Charts and Visualizations**:
+
 1. **Attendance Trend**: Line chart showing daily attendance over time
 2. **Leave Distribution**: Pie chart of leave types used
 3. **Department Comparison**: Bar chart of attendance by department
@@ -421,6 +474,7 @@ Example:
 ### 8. Company Settings (Admin Only)
 
 #### Working Hours Configuration
+
 - **Daily Work Hours**: 8 hours (default)
 - **Check-in Time**: 09:00 AM
 - **Check-out Time**: 06:00 PM
@@ -428,6 +482,7 @@ Example:
 - **Weekly Off Days**: Saturday, Sunday (configurable)
 
 #### Leave Policy Settings
+
 - **Annual Leave Allocation**: 12 days
 - **Sick Leave Allocation**: 10 days
 - **Casual Leave Allocation**: 8 days
@@ -436,6 +491,7 @@ Example:
 - **Encashment**: Enabled/Disabled
 
 #### Attendance Settings
+
 - **Auto Check-out Time**: Midnight
 - **Location Tracking**: Enabled/Disabled
 - **Geofence Radius**: 500 meters
@@ -451,16 +507,19 @@ Example:
 #### Daily Workflow
 
 **Morning**:
+
 1. Log in to HRMS
 2. Click "Check-in" button on dashboard
 3. System confirms check-in with timestamp
 
 **During Day**:
+
 - View today's schedule
 - Check upcoming holidays
 - Apply for future leaves if needed
 
 **Evening**:
+
 1. Click "Check-out" button
 2. System shows total hours worked
 3. Log out
@@ -468,6 +527,7 @@ Example:
 #### Applying for Leave
 
 **Step-by-step**:
+
 1. Click "Apply Leave" on dashboard
 2. Select leave type from dropdown
 3. Choose start date using date picker
@@ -478,11 +538,13 @@ Example:
 8. Receive confirmation
 
 **Tips**:
+
 - Apply in advance for better approval chances
 - Check team calendar to avoid conflicts
 - For emergency, contact HR directly
 
 #### Viewing Attendance History
+
 1. Navigate to "My Attendance"
 2. Select month and year
 3. View calendar with color-coded days:
@@ -498,6 +560,7 @@ Example:
 #### Managing Leave Requests
 
 **Approval Process**:
+
 1. Navigate to "Leave Requests"
 2. Filter by "Pending" status
 3. Click on request to view details:
@@ -512,6 +575,7 @@ Example:
 7. Employee receives email notification
 
 **Best Practices**:
+
 - Process requests within 24-48 hours
 - Check team coverage before approving
 - Maintain consistency in decision-making
@@ -520,12 +584,14 @@ Example:
 #### Attendance Monitoring
 
 **Daily Tasks**:
+
 1. Check "Today's Attendance" report at 10 AM
 2. Follow up with employees who haven't checked in
 3. Review late arrivals
 4. Handle manual attendance requests
 
 **Monthly Tasks**:
+
 1. Generate monthly attendance report
 2. Identify patterns (frequent absences, late arrivals)
 3. Discuss with managers if needed
@@ -536,6 +602,7 @@ Example:
 #### System Configuration
 
 **Initial Setup**:
+
 1. Configure company settings
 2. Set up departments
 3. Define leave policies
@@ -543,6 +610,7 @@ Example:
 5. Add holidays for the year
 
 **Regular Maintenance**:
+
 1. Review user roles and access
 2. Monitor system usage
 3. Check for security alerts
@@ -551,6 +619,7 @@ Example:
 #### User Management
 
 **Adding Users**:
+
 1. Go to "Employees" → "Add New"
 2. Fill in all required fields
 3. Assign appropriate role
@@ -558,6 +627,7 @@ Example:
 5. Send welcome email
 
 **Deactivating Users**:
+
 1. Navigate to employee profile
 2. Click "Deactivate"
 3. System archives all data
@@ -571,9 +641,11 @@ Example:
 ### Authentication APIs
 
 #### POST /api/auth/login
+
 **Description**: Authenticate user and create session
 
 **Request Body**:
+
 ```json
 {
   "email": "user@example.com",
@@ -582,6 +654,7 @@ Example:
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -598,15 +671,18 @@ Example:
 ```
 
 **Error Responses**:
+
 - 401: Invalid credentials
 - 429: Too many attempts (rate limited)
 
 ---
 
 #### POST /api/auth/logout
+
 **Description**: Destroy user session
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -619,9 +695,11 @@ Example:
 ### Employee APIs
 
 #### GET /api/employees
+
 **Description**: Get list of all employees (Admin/HR only)
 
 **Query Parameters**:
+
 - `page`: Page number (default: 1)
 - `limit`: Items per page (default: 10)
 - `department`: Filter by department
@@ -629,6 +707,7 @@ Example:
 - `search`: Search by name or email
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -644,9 +723,11 @@ Example:
 ---
 
 #### GET /api/employees/[id]
+
 **Description**: Get employee details
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -667,9 +748,11 @@ Example:
 ---
 
 #### POST /api/employees
+
 **Description**: Create new employee (Admin/HR only)
 
 **Request Body**:
+
 ```json
 {
   "name": "Jane Smith",
@@ -682,6 +765,7 @@ Example:
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -698,19 +782,22 @@ Example:
 ### Attendance APIs
 
 #### POST /api/attendance/check-in
+
 **Description**: Record employee check-in
 
 **Request Body**:
+
 ```json
 {
   "location": {
     "latitude": 28.6139,
-    "longitude": 77.2090
+    "longitude": 77.209
   }
 }
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -723,15 +810,18 @@ Example:
 ```
 
 **Error Responses**:
+
 - 400: Already checked in today
 - 403: Outside geofence area
 
 ---
 
 #### PUT /api/attendance/check-out
+
 **Description**: Record employee check-out
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -748,15 +838,18 @@ Example:
 ---
 
 #### GET /api/attendance/history
+
 **Description**: Get attendance history
 
 **Query Parameters**:
+
 - `startDate`: Start date (YYYY-MM-DD)
 - `endDate`: End date (YYYY-MM-DD)
 - `userId`: Employee ID (Admin/HR can query any user)
 - `status`: Filter by status
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -785,9 +878,11 @@ Example:
 ---
 
 #### GET /api/attendance/status
+
 **Description**: Get real-time attendance status (Admin/HR only)
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -813,9 +908,11 @@ Example:
 ### Leave Management APIs
 
 #### POST /api/leaves/request
+
 **Description**: Submit leave request
 
 **Request Body**:
+
 ```json
 {
   "leaveType": "PAID",
@@ -826,6 +923,7 @@ Example:
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -838,6 +936,7 @@ Example:
 ```
 
 **Validation**:
+
 - Sufficient leave balance
 - No overlapping requests
 - Valid date range
@@ -846,15 +945,18 @@ Example:
 ---
 
 #### GET /api/leaves/requests
+
 **Description**: Get leave requests
 
 **Query Parameters**:
+
 - `status`: PENDING/APPROVED/REJECTED
 - `userId`: Filter by employee (Admin/HR only)
 - `startDate`: Filter from date
 - `endDate`: Filter to date
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -882,9 +984,11 @@ Example:
 ---
 
 #### PUT /api/leaves/[id]/approve
+
 **Description**: Approve leave request (HR/Admin only)
 
 **Request Body**:
+
 ```json
 {
   "notes": "Approved. Ensure work handover."
@@ -892,6 +996,7 @@ Example:
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -902,9 +1007,11 @@ Example:
 ---
 
 #### PUT /api/leaves/[id]/reject
+
 **Description**: Reject leave request (HR/Admin only)
 
 **Request Body**:
+
 ```json
 {
   "reason": "Team is short-staffed during this period"
@@ -912,6 +1019,7 @@ Example:
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -922,9 +1030,11 @@ Example:
 ---
 
 #### GET /api/leaves/balance
+
 **Description**: Get leave balance for current user
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -957,12 +1067,15 @@ Example:
 ### Holiday APIs
 
 #### GET /api/holidays
+
 **Description**: Get list of holidays
 
 **Query Parameters**:
+
 - `year`: Filter by year (default: current year)
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -981,9 +1094,11 @@ Example:
 ---
 
 #### POST /api/holidays
+
 **Description**: Add new holiday (Admin/HR only)
 
 **Request Body**:
+
 ```json
 {
   "name": "Independence Day",
@@ -998,9 +1113,11 @@ Example:
 ### Settings APIs
 
 #### GET /api/settings
+
 **Description**: Get company settings
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -1017,9 +1134,11 @@ Example:
 ---
 
 #### PUT /api/settings
+
 **Description**: Update company settings (Admin only)
 
 **Request Body**:
+
 ```json
 {
   "workingHoursPerDay": 8,
@@ -1049,98 +1168,104 @@ CompanySetting (Singleton)
 ### Tables
 
 #### users
-| Column | Type | Constraints |
-|--------|------|-------------|
-| id | String | PRIMARY KEY |
-| email | String | UNIQUE, NOT NULL |
-| name | String | NOT NULL |
-| password | String | NOT NULL |
-| role | Enum | DEFAULT 'EMPLOYEE' |
-| employeeId | String | UNIQUE, NOT NULL |
-| department | String | NULLABLE |
-| designation | String | NULLABLE |
-| joiningDate | DateTime | NOT NULL |
-| avatar | String | NULLABLE |
-| isActive | Boolean | DEFAULT true |
-| createdAt | DateTime | DEFAULT now() |
-| updatedAt | DateTime | AUTO UPDATE |
+
+| Column      | Type     | Constraints        |
+| ----------- | -------- | ------------------ |
+| id          | String   | PRIMARY KEY        |
+| email       | String   | UNIQUE, NOT NULL   |
+| name        | String   | NOT NULL           |
+| password    | String   | NOT NULL           |
+| role        | Enum     | DEFAULT 'EMPLOYEE' |
+| employeeId  | String   | UNIQUE, NOT NULL   |
+| department  | String   | NULLABLE           |
+| designation | String   | NULLABLE           |
+| joiningDate | DateTime | NOT NULL           |
+| avatar      | String   | NULLABLE           |
+| isActive    | Boolean  | DEFAULT true       |
+| createdAt   | DateTime | DEFAULT now()      |
+| updatedAt   | DateTime | AUTO UPDATE        |
 
 #### attendances
-| Column | Type | Constraints |
-|--------|------|-------------|
-| id | String | PRIMARY KEY |
-| userId | String | FOREIGN KEY → users.id |
-| checkIn | DateTime | NOT NULL |
-| checkOut | DateTime | NULLABLE |
-| status | Enum | NOT NULL |
-| workHours | Float | NULLABLE |
-| notes | String | NULLABLE |
-| date | DateTime | DEFAULT now() |
-| createdAt | DateTime | DEFAULT now() |
-| updatedAt | DateTime | AUTO UPDATE |
+
+| Column    | Type     | Constraints            |
+| --------- | -------- | ---------------------- |
+| id        | String   | PRIMARY KEY            |
+| userId    | String   | FOREIGN KEY → users.id |
+| checkIn   | DateTime | NOT NULL               |
+| checkOut  | DateTime | NULLABLE               |
+| status    | Enum     | NOT NULL               |
+| workHours | Float    | NULLABLE               |
+| notes     | String   | NULLABLE               |
+| date      | DateTime | DEFAULT now()          |
+| createdAt | DateTime | DEFAULT now()          |
+| updatedAt | DateTime | AUTO UPDATE            |
 
 **Indexes**: (userId, date)
 
 #### leave_requests
-| Column | Type | Constraints |
-|--------|------|-------------|
-| id | String | PRIMARY KEY |
-| userId | String | FOREIGN KEY → users.id |
-| leaveType | Enum | NOT NULL |
-| startDate | DateTime | NOT NULL |
-| endDate | DateTime | NOT NULL |
-| totalDays | Int | NOT NULL |
-| reason | String | NOT NULL |
-| status | Enum | DEFAULT 'PENDING' |
-| approvedBy | String | NULLABLE |
-| approvedAt | DateTime | NULLABLE |
-| rejectedReason | String | NULLABLE |
-| createdAt | DateTime | DEFAULT now() |
-| updatedAt | DateTime | AUTO UPDATE |
+
+| Column         | Type     | Constraints            |
+| -------------- | -------- | ---------------------- |
+| id             | String   | PRIMARY KEY            |
+| userId         | String   | FOREIGN KEY → users.id |
+| leaveType      | Enum     | NOT NULL               |
+| startDate      | DateTime | NOT NULL               |
+| endDate        | DateTime | NOT NULL               |
+| totalDays      | Int      | NOT NULL               |
+| reason         | String   | NOT NULL               |
+| status         | Enum     | DEFAULT 'PENDING'      |
+| approvedBy     | String   | NULLABLE               |
+| approvedAt     | DateTime | NULLABLE               |
+| rejectedReason | String   | NULLABLE               |
+| createdAt      | DateTime | DEFAULT now()          |
+| updatedAt      | DateTime | AUTO UPDATE            |
 
 **Indexes**: (userId, status)
 
 #### leave_balances
-| Column | Type | Constraints |
-|--------|------|-------------|
-| id | String | PRIMARY KEY |
-| userId | String | FOREIGN KEY → users.id |
-| paidLeaves | Int | DEFAULT 12 |
-| sickLeaves | Int | DEFAULT 10 |
-| casualLeaves | Int | DEFAULT 8 |
-| usedPaidLeaves | Int | DEFAULT 0 |
-| usedSickLeaves | Int | DEFAULT 0 |
-| usedCasualLeaves | Int | DEFAULT 0 |
-| year | Int | NOT NULL |
-| createdAt | DateTime | DEFAULT now() |
-| updatedAt | DateTime | AUTO UPDATE |
+
+| Column           | Type     | Constraints            |
+| ---------------- | -------- | ---------------------- |
+| id               | String   | PRIMARY KEY            |
+| userId           | String   | FOREIGN KEY → users.id |
+| paidLeaves       | Int      | DEFAULT 12             |
+| sickLeaves       | Int      | DEFAULT 10             |
+| casualLeaves     | Int      | DEFAULT 8              |
+| usedPaidLeaves   | Int      | DEFAULT 0              |
+| usedSickLeaves   | Int      | DEFAULT 0              |
+| usedCasualLeaves | Int      | DEFAULT 0              |
+| year             | Int      | NOT NULL               |
+| createdAt        | DateTime | DEFAULT now()          |
+| updatedAt        | DateTime | AUTO UPDATE            |
 
 **Unique Constraint**: (userId, year)
 
 #### holidays
-| Column | Type | Constraints |
-|--------|------|-------------|
-| id | String | PRIMARY KEY |
-| name | String | NOT NULL |
-| date | DateTime | NOT NULL |
-| description | String | NULLABLE |
-| isOptional | Boolean | DEFAULT false |
-| createdAt | DateTime | DEFAULT now() |
-| updatedAt | DateTime | AUTO UPDATE |
+
+| Column      | Type     | Constraints   |
+| ----------- | -------- | ------------- |
+| id          | String   | PRIMARY KEY   |
+| name        | String   | NOT NULL      |
+| date        | DateTime | NOT NULL      |
+| description | String   | NULLABLE      |
+| isOptional  | Boolean  | DEFAULT false |
+| createdAt   | DateTime | DEFAULT now() |
+| updatedAt   | DateTime | AUTO UPDATE   |
 
 **Indexes**: (date)
 
 #### company_settings
-| Column | Type | Constraints |
-|--------|------|-------------|
-| id | String | PRIMARY KEY |
-| workingHoursPerDay | Float | DEFAULT 8 |
-| weeklyOffDays | String[] | NOT NULL |
-| checkInTime | String | NOT NULL |
-| checkOutTime | String | NOT NULL |
-| lateThreshold | Int | DEFAULT 15 |
-| createdAt | DateTime | DEFAULT now() |
-| updatedAt | DateTime | AUTO UPDATE |
+
+| Column             | Type     | Constraints   |
+| ------------------ | -------- | ------------- |
+| id                 | String   | PRIMARY KEY   |
+| workingHoursPerDay | Float    | DEFAULT 8     |
+| weeklyOffDays      | String[] | NOT NULL      |
+| checkInTime        | String   | NOT NULL      |
+| checkOutTime       | String   | NOT NULL      |
+| lateThreshold      | Int      | DEFAULT 15    |
+| createdAt          | DateTime | DEFAULT now() |
+| updatedAt          | DateTime | AUTO UPDATE   |
 
 ---
 
@@ -1245,6 +1370,7 @@ demo-app/
 ### Data Flow
 
 #### Check-in Flow
+
 ```
 1. User clicks "Check-in" →
 2. Client sends POST /api/attendance/check-in →
@@ -1255,6 +1381,7 @@ demo-app/
 ```
 
 #### Leave Request Flow
+
 ```
 1. Employee submits form →
 2. POST /api/leaves/request →
@@ -1272,6 +1399,7 @@ demo-app/
 ## Security
 
 ### Authentication
+
 - Passwords hashed with bcrypt (10 salt rounds)
 - JWT tokens stored in HTTP-only cookies
 - Token expiration: 7 days
@@ -1279,12 +1407,14 @@ demo-app/
 - Session invalidation on logout
 
 ### Authorization
+
 - Role-based access control (RBAC)
 - Middleware protection on API routes
 - Page-level authorization
 - Fine-grained permissions
 
 ### Data Protection
+
 - Input validation with Zod
 - SQL injection prevention (Prisma ORM)
 - XSS protection (React auto-escaping)
@@ -1292,6 +1422,7 @@ demo-app/
 - Rate limiting on sensitive endpoints
 
 ### Best Practices
+
 - HTTPS only in production
 - Security headers (CSP, HSTS, etc.)
 - Regular dependency updates
@@ -1306,18 +1437,22 @@ demo-app/
 ### Common Issues
 
 #### 1. Cannot Login
+
 **Symptoms**: Invalid credentials error
 
 **Solutions**:
+
 - Verify email and password
 - Check if account is active
 - Check if too many failed attempts (wait 15 minutes)
 - Reset password via email
 
 #### 2. Check-in Not Working
+
 **Symptoms**: Button disabled or error message
 
 **Solutions**:
+
 - Check if already checked in today
 - Verify internet connection
 - Check if within geofence (if enabled)
@@ -1325,27 +1460,33 @@ demo-app/
 - Try different browser
 
 #### 3. Leave Request Rejected Automatically
+
 **Symptoms**: Request rejected immediately
 
 **Solutions**:
+
 - Check leave balance
 - Verify dates don't overlap with existing leaves
 - Ensure dates are in future
 - Check for minimum notice period
 
 #### 4. Attendance History Not Loading
+
 **Symptoms**: Blank page or spinner forever
 
 **Solutions**:
+
 - Check date range selection
 - Verify internet connection
 - Check browser console for errors
 - Contact admin if database issue
 
 #### 5. Reports Not Generating
+
 **Symptoms**: Export button not working
 
 **Solutions**:
+
 - Reduce date range
 - Check if data exists for selected filters
 - Try different export format
@@ -1353,23 +1494,25 @@ demo-app/
 
 ### Error Codes
 
-| Code | Meaning | Action |
-|------|---------|--------|
-| 400 | Bad Request | Check input data |
-| 401 | Unauthorized | Login again |
-| 403 | Forbidden | Insufficient permissions |
-| 404 | Not Found | Check resource exists |
-| 429 | Too Many Requests | Wait and retry |
-| 500 | Server Error | Contact admin |
+| Code | Meaning           | Action                   |
+| ---- | ----------------- | ------------------------ |
+| 400  | Bad Request       | Check input data         |
+| 401  | Unauthorized      | Login again              |
+| 403  | Forbidden         | Insufficient permissions |
+| 404  | Not Found         | Check resource exists    |
+| 429  | Too Many Requests | Wait and retry           |
+| 500  | Server Error      | Contact admin            |
 
 ### Support
 
 **For Employees**:
+
 - Contact HR department
 - Email: hr@company.com
 - Internal helpdesk ticket
 
 **For HR/Admin**:
+
 - Technical support: support@hrms.com
 - Documentation: /docs
 - Community forum: forum.hrms.com
@@ -1389,14 +1532,14 @@ demo-app/
 
 ### Keyboard Shortcuts
 
-| Shortcut | Action |
-|----------|--------|
-| `Alt + C` | Quick check-in/out |
-| `Alt + L` | Apply for leave |
-| `Alt + A` | View attendance |
-| `Alt + H` | View holidays |
-| `Ctrl + /` | Show help |
-| `Esc` | Close modal |
+| Shortcut   | Action             |
+| ---------- | ------------------ |
+| `Alt + C`  | Quick check-in/out |
+| `Alt + L`  | Apply for leave    |
+| `Alt + A`  | View attendance    |
+| `Alt + H`  | View holidays      |
+| `Ctrl + /` | Show help          |
+| `Esc`      | Close modal        |
 
 ### FAQs
 
@@ -1420,6 +1563,7 @@ A: Employees can only see own data. HR/Admin can see all.
 ## Changelog
 
 ### Version 1.0.0 (2025-01-01)
+
 - Initial release
 - Core attendance tracking
 - Leave management
@@ -1427,6 +1571,7 @@ A: Employees can only see own data. HR/Admin can see all.
 - Basic reports
 
 ### Upcoming Features (Roadmap)
+
 - Mobile app
 - Biometric integration
 - Advanced analytics with ML
