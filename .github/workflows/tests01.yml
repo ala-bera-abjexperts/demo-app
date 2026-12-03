@@ -1,0 +1,27 @@
+# .github/workflows/tests.yml — add XISUITE_TM_KEY under Settings → Secrets and variables → Actions
+# Starts by itself on the Git event chosen in Test Management → Settings: Push.
+name: Tests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - name: Run tests
+        run: npx playwright test --reporter=junit
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: results.xml
+      - name: Send results to Test Management
+        if: always()
+        run: |
+          curl --fail-with-body -H "Authorization: Bearer $XISUITE_TM_KEY" -F file=@results.xml "https://sworn-hangout-flight.ngrok-free.dev/api/v1/spaces/d49121c4-2e8b-43a2-9e24-974d9a0d4524/test-management/import/results"
+        env:
+          XISUITE_TM_KEY: ${{ secrets.XISUITE_TM_KEY || vars.XISUITE_TM_KEY }}
