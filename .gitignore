@@ -45,3 +45,6 @@ supabase/.branches
 supabase/.temp
 supabase/volumes/
 .env.local
+/playwright-report/
+/test-results/
+/e2e/.auth/
