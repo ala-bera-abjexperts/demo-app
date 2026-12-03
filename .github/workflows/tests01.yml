@@ -21,7 +21,10 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm ci
-      - run: pnpx playwright install --with-deps
+      - run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+      - run: npx playwright install --with-deps
       - name: Run tests
         run: pnpx playwright test --reporter=junit
         env:
